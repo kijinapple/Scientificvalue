@@ -1,0 +1,705 @@
+# Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+        <!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>과학가치 성향 검사 (윤리·상황 지문 기반)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      margin-bottom: 0.4em;
+    }
+    h1 { margin-bottom: 0.6em; }
+    section {
+      margin-bottom: 24px;
+    }
+    .scale-legend {
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+    .item {
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+    }
+    .scenario {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    .question-text {
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .options {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    button {
+      margin-top: 24px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button[type="submit"] {
+      background: #2563eb;
+      color: white;
+    }
+    button[type="reset"] {
+      background: #e5e7eb;
+      margin-left: 8px;
+    }
+    #result {
+      margin-top: 32px;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      background: #f9fafb;
+    }
+    .code {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .dim-scores {
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+    .dim-interpret {
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    .dim-interpret ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-left: 4px;
+      background: #e5e7eb;
+    }
+    .highlight {
+      font-weight: 600;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #eef2ff;
+      margin-left: 6px;
+    }
+    .dim-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f3f4f6;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>과학가치 성향 검사</h1>
+
+  <!-- 설명 섹션 -->
+  <section id="about">
+    <h2>이 검사는 무엇을 보는 건가요?</h2>
+    <p>
+      이 검사는 2022 개정 교육과정에서 다루는 <strong>과학가치</strong>를 네 가지 축으로 나누어,
+      윤리적·사회적 상황 속에서 내가 과학을 어떤 방식으로 받아들이는지 살펴보는 자기보고식 검사입니다.
+      결과는 진단이나 등급이 아니라, <span class="highlight">“나는 과학을 이렇게 바라보고 있구나”</span>를 이해하기 위한 참고 자료입니다.
+    </p>
+
+    <h3>① Evidence Value (근거 중심 가치) – E / A</h3>
+    <p>
+      <strong>Evidence Value</strong>는 내가 판단을 내릴 때 <strong>얼마나 ‘증거·자료·사실’에 기대는지</strong>를 보여주는 축입니다.
+      같은 정보를 보더라도 어떤 사람은 “느낌”과 “분위기”를 먼저 보고,
+      어떤 사람은 “근거”와 “데이터”를 먼저 확인합니다.
+    </p>
+    <div class="dim-box">
+      <p><span class="pill">E : Evidence-driven (근거 중심형)</span></p>
+      <ul>
+        <li>주장이나 정보를 들으면 “근거가 뭐지?”가 먼저 떠오릅니다.</li>
+        <li>출처, 데이터, 통계, 실험 결과 등을 중요하게 생각합니다.</li>
+        <li>감정이나 분위기보다 <strong>사실과 증거</strong>를 우선해서 판단하려고 합니다.</li>
+      </ul>
+      <p><span class="pill">A : Affect-driven (감정·직관 중심형)</span></p>
+      <ul>
+        <li>정보를 접할 때 느낌, 직관, 주변 사람 반응을 더 많이 신경 쓰는 편입니다.</li>
+        <li>어떤 것이 “논리적으로 맞는가?”보다 “나에게 와닿는가?”를 더 중요하게 느낄 수 있습니다.</li>
+        <li>사람 이야기, 경험담, 스토리텔링에 더 쉽게 설득될 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <h3>② Inquiry Value (탐구 가치) – I / P</h3>
+    <p>
+      <strong>Inquiry Value</strong>는 내가 <strong>얼마나 적극적으로 “왜 그런지”를 탐구해 보려는지</strong>를 보여줍니다.
+      모르는 것이 생겼을 때, 그냥 넘기는 사람도 있고 끝까지 파고드는 사람도 있습니다.
+    </p>
+    <div class="dim-box">
+      <p><span class="pill">I : Inquirer (탐구형)</span></p>
+      <ul>
+        <li>새로운 것, 이해 안 되는 것을 보면 직접 찾아보고 싶어집니다.</li>
+        <li>실험, 체험, 검색, 질문 등으로 <strong>스스로 확인하는 과정</strong>을 중요하게 생각합니다.</li>
+        <li>실패하거나 시간이 오래 걸려도, 탐구 과정 자체에 의미를 느끼는 편입니다.</li>
+      </ul>
+      <p><span class="pill">P : Passive (수동형)</span></p>
+      <ul>
+        <li>궁금한 것이 있어도 “굳이 알아야 하나…” 하고 넘어갈 때가 많습니다.</li>
+        <li>누가 정리해 준 내용을 듣는 것, 결과만 빠르게 아는 것을 선호할 수 있습니다.</li>
+        <li>탐구 자체가 싫다기보다, <strong>시간·에너지 대비 효율</strong>을 더 따지는 편일 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <h3>③ Social Responsibility Value (사회적 책임 가치) – S / L</h3>
+    <p>
+      <strong>Social Responsibility Value</strong>는 과학과 기술이 <strong>사회·환경과 연결되어 있다는 감수성</strong>을 얼마나 중요하게 느끼는지 나타냅니다.
+    </p>
+    <div class="dim-box">
+      <p><span class="pill">S : Social-minded (사회책임형)</span></p>
+      <ul>
+        <li>기후 변화, 에너지, 환경오염, AI 윤리 같은 이슈에 관심이 많은 편입니다.</li>
+        <li>과학기술이 사회에 어떤 영향을 미치는지 고민해 본 적이 있습니다.</li>
+        <li>과학은 단순한 지식이 아니라, <strong>사회를 더 나은 방향으로 바꾸는 도구</strong>가 될 수 있다고 믿습니다.</li>
+      </ul>
+      <p><span class="pill">L : Local-focused / Lone-centered (개인 중심형)</span></p>
+      <ul>
+        <li>과학과 사회문제를 연결해서 생각해 본 경험은 상대적으로 적을 수 있습니다.</li>
+        <li>내 생활, 내 주변 사람들, 지금 당장 필요한 것에 더 관심이 집중되는 편입니다.</li>
+        <li>사회·환경 이슈를 전혀 중요하지 않게 여긴다는 뜻이 아니라,
+            <strong>일상에서 체감하는 우선순위가 나와 가까운 것에 더 가깝다</strong>는 의미입니다.</li>
+      </ul>
+    </div>
+
+    <h3>④ Nature of Science Value (과학의 본성 가치) – N / F</h3>
+    <p>
+      <strong>Nature of Science Value</strong>는 과학을 <strong>“변화하고 수정되는 지식 체계”로 보느냐, “고정된 사실”로 보느냐</strong>에 관한 태도입니다.
+    </p>
+    <div class="dim-box">
+      <p><span class="pill">N : Nature-of-science (과학본성형)</span></p>
+      <ul>
+        <li>과학 이론과 지식은 새로운 증거가 나오면 바뀔 수 있다고 자연스럽게 받아들입니다.</li>
+        <li>서로 다른 과학자들이 토론하고, 반박하고, 재검증하는 과정을 <strong>과학 발전의 핵심</strong>으로 봅니다.</li>
+        <li>과학은 “완성된 답안지”라기보다, 매번 더 나은 설명을 찾아가는 <strong>진행 중인 과정</strong>이라고 느낍니다.</li>
+      </ul>
+      <p><span class="pill">F : Fixed-thinking (고정 사고형)</span></p>
+      <ul>
+        <li>과학 지식은 한 번 정해지면 잘 바뀌지 않는 <strong>단단한 사실</strong>이라고 느끼는 편입니다.</li>
+        <li>“과학이 틀릴 수도 있다”는 말이 다소 불편하거나 낯설게 느껴질 수 있습니다.</li>
+        <li>지식이 자주 바뀌는 것보다는, <strong>안정되고 확실한 설명</strong>을 선호하는 경향일 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <p style="font-size:0.9rem; color:#555; margin-top:10px;">
+      ※ 어느 쪽이 “좋다/나쁘다”가 아니라, <strong>나의 사고와 가치의 방향을 이해하기 위한 축</strong>입니다.
+      상황에 따라 서로 다른 성향이 더 잘 작동할 수도 있습니다.
+    </p>
+  </section>
+
+  <!-- 검사 안내 -->
+  <section id="test">
+    <h2>검사 문항</h2>
+    <p class="scale-legend">
+      각 문항에는 짧은 상황(지문)이 제시됩니다. 그 상황에서의 마지막 문장을 읽고,<br />
+      자신의 생각과 가장 가까운 정도를 선택해 주세요.<br />
+      1 = 전혀 그렇지 않다 &nbsp;&nbsp; 2 = 그렇지 않은 편이다 &nbsp;&nbsp;
+      3 = 보통이다 &nbsp;&nbsp; 4 = 그렇다 &nbsp;&nbsp; 5 = 매우 그렇다
+    </p>
+
+    <form id="scienceForm">
+      <!-- Evidence (E) : Q1~5 -->
+      <div class="item">
+        <div class="scenario">
+          1. SNS에서 “기적의 다이어트 식단”이라는 글이 유행하고 있습니다.
+          유명 인플루언서가 “나에게 효과 있었다”고 말하지만, 구체적인 연구 결과나 실험 데이터는 제시되지 않습니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “연구나 데이터 같은 근거가 제시되지 않으면 쉽게 믿기 어렵다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="1" required />1</label>
+          <label><input type="radio" name="q1" value="2" />2</label>
+          <label><input type="radio" name="q1" value="3" />3</label>
+          <label><input type="radio" name="q1" value="4" />4</label>
+          <label><input type="radio" name="q1" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          2. 친구가 “이 비타민을 먹고 나서 감기를 거의 안 걸렸다”며 강력 추천합니다.
+          하지만 해당 제품에 대한 공식 연구 결과는 찾기 어렵습니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “친구 경험보다, 이 비타민의 효과를 보여주는 과학적 근거를 먼저 확인해야 한다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q2" value="1" required />1</label>
+          <label><input type="radio" name="q2" value="2" />2</label>
+          <label><input type="radio" name="q2" value="3" />3</label>
+          <label><input type="radio" name="q2" value="4" />4</label>
+          <label><input type="radio" name="q2" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          3. 한 사람이 인터넷 방송에서 “기후 변화는 과장된 거짓말”이라고 주장합니다.
+          다른 방송에서는 과학자들이 데이터를 보여주며 기후 변화가 심각하다고 말합니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “여러 주장 중 무엇이 맞는지 판단하기 위해 실제 데이터와 연구 결과를 찾아볼 필요가 있다”고 느낀다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="1" required />1</label>
+          <label><input type="radio" name="q3" value="2" />2</label>
+          <label><input type="radio" name="q3" value="3" />3</label>
+          <label><input type="radio" name="q3" value="4" />4</label>
+          <label><input type="radio" name="q3" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          4. 주변 사람들이 새로 생긴 점집이나 타로점을 보며 “자기 인생이 바뀌었다”고 이야기합니다.
+          과학적 근거는 없지만, 체험 후기들은 매우 열광적입니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “흥미롭긴 하지만, 과학적 근거가 없는 주장에 내 중요한 결정을 맡기긴 어렵다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="1" required />1</label>
+          <label><input type="radio" name="q4" value="2" />2</label>
+          <label><input type="radio" name="q4" value="3" />3</label>
+          <label><input type="radio" name="q4" value="4" />4</label>
+          <label><input type="radio" name="q4" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          5. 건강 관련 제품 광고에서 “임상시험으로 효과가 입증되었습니다”라는 말이 나옵니다.
+          하지만 어떤 기관에서, 어떤 방식으로 시험했는지는 자세히 설명하지 않습니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “진짜 믿기 전에, 구체적인 연구 방법과 결과를 확인해 보고 싶다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q5" value="1" required />1</label>
+          <label><input type="radio" name="q5" value="2" />2</label>
+          <label><input type="radio" name="q5" value="3" />3</label>
+          <label><input type="radio" name="q5" value="4" />4</label>
+          <label><input type="radio" name="q5" value="5" />5</label>
+        </div>
+      </div>
+
+      <!-- Inquiry (I) : Q6~10 -->
+      <div class="item">
+        <div class="scenario">
+          6. 어느 날 밤하늘을 보는데, 별 옆에 갑자기 밝게 움직이는 빛이 보였습니다.
+          주변 사람들은 “그냥 비행기겠지 뭐”라고 하고 금방 잊어버립니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “정말 뭔지 궁금해서 검색하거나, 다시 관찰해 보는 등 더 알아보고 싶다”고 느낀다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="1" required />1</label>
+          <label><input type="radio" name="q6" value="2" />2</label>
+          <label><input type="radio" name="q6" value="3" />3</label>
+          <label><input type="radio" name="q6" value="4" />4</label>
+          <label><input type="radio" name="q6" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          7. 새로 산 전자기기가 설명서대로 해도 잘 작동하지 않습니다.
+          주위 사람들은 “AS 맡겨”라고 말하지만, 직접 이유를 찾아보고 싶은 마음도 듭니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “인터넷을 찾아보거나 스스로 여러 방법을 시도하면서 원인을 조사해 보고 싶다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="1" required />1</label>
+          <label><input type="radio" name="q7" value="2" />2</label>
+          <label><input type="radio" name="q7" value="3" />3</label>
+          <label><input type="radio" name="q7" value="4" />4</label>
+          <label><input type="radio" name="q7" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          8. 인터넷에서 어떤 과학 주제를 검색했더니, 서로 완전히 다른 설명이 나옵니다.
+          한쪽은 “이게 진실”이라고 하고, 다른 쪽도 “우리가 맞다”고 주장합니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “여러 자료를 비교·검토하면서, 스스로 더 깊이 알아보고 싶다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q8" value="1" required />1</label>
+          <label><input type="radio" name="q8" value="2" />2</label>
+          <label><input type="radio" name="q8" value="3" />3</label>
+          <label><input type="radio" name="q8" value="4" />4</label>
+          <label><input type="radio" name="q8" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          9. 과학 수업 시간에 실험을 하다가 예상과 전혀 다른 결과가 나왔습니다.
+          선생님은 “이상한 값이니까 그냥 원래 이론대로 적자”고 말합니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “왜 이런 결과가 나왔는지, 실험 과정이나 조건을 다시 살펴보고 싶다”고 느낀다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q9" value="1" required />1</label>
+          <label><input type="radio" name="q9" value="2" />2</label>
+          <label><input type="radio" name="q9" value="3" />3</label>
+          <label><input type="radio" name="q9" value="4" />4</label>
+          <label><input type="radio" name="q9" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          10. 누군가가 “요즘 애들은 호기심이 없다”고 말하며, 질문이 많은 학생을 귀찮게 여깁니다.
+          하지만 그 학생은 계속 “왜요?”라고 물어봅니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “질문이 많고, 이유를 깊이 묻는 태도는 가치 있는 탐구 자세라고 본다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q10" value="1" required />1</label>
+          <label><input type="radio" name="q10" value="2" />2</label>
+          <label><input type="radio" name="q10" value="3" />3</label>
+          <label><input type="radio" name="q10" value="4" />4</label>
+          <label><input type="radio" name="q10" value="5" />5</label>
+        </div>
+      </div>
+
+      <!-- Social Responsibility (S) : Q11~15 -->
+      <div class="item">
+        <div class="scenario">
+          11. 한 지역에서 새로운 공장을 지으려고 합니다.
+          일자리와 경제적 이득은 크지만, 대기오염과 수질오염이 우려된다는 보고도 있습니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “경제적 이득뿐 아니라 환경·건강에 대한 과학적 평가를 함께 고려해야 한다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q11" value="1" required />1</label>
+          <label><input type="radio" name="q11" value="2" />2</label>
+          <label><input type="radio" name="q11" value="3" />3</label>
+          <label><input type="radio" name="q11" value="4" />4</label>
+          <label><input type="radio" name="q11" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          12. 편리함 때문에 일회용 플라스틱을 자주 쓰게 됩니다.
+          하지만 바다 생태계와 미세플라스틱 문제에 대한 과학적 보고를 접하게 되었습니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “개인의 편리함과 함께, 환경에 미치는 영향을 고려해 소비 습관을 조절할 필요가 있다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q12" value="1" required />1</label>
+          <label><input type="radio" name="q12" value="2" />2</label>
+          <label><input type="radio" name="q12" value="3" />3</label>
+          <label><input type="radio" name="q12" value="4" />4</label>
+          <label><input type="radio" name="q12" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          13. 인공지능 기술이 발전하면서, 일부 직업이 사라지고 새로운 직업이 생긴다는 이야기가 나옵니다.
+          이 기술이 누구에게 이익이 되고, 누구에게 불리한지 논쟁이 계속됩니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “인공지능의 기술적 가능성뿐 아니라, 사회적·윤리적 영향에 대한 논의도 중요하다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q13" value="1" required />1</label>
+          <label><input type="radio" name="q13" value="2" />2</label>
+          <label><input type="radio" name="q13" value="3" />3</label>
+          <label><input type="radio" name="q13" value="4" />4</label>
+          <label><input type="radio" name="q13" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          14. 감염병이 유행할 때, 백신 접종이 개인의 선택 문제인지, 공동체의 안전을 위한 책임인지 논쟁이 있습니다.
+          과학적 데이터는 백신이 집단 면역 형성에 도움을 준다고 보고합니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “개인 선택도 중요하지만, 과학적 근거를 바탕으로 공동체의 안전이라는 가치도 함께 고려해야 한다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q14" value="1" required />1</label>
+          <label><input type="radio" name="q14" value="2" />2</label>
+          <label><input type="radio" name="q14" value="3" />3</label>
+          <label><input type="radio" name="q14" value="4" />4</label>
+          <label><input type="radio" name="q14" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          15. 유전자 편집 기술을 이용하면 일부 유전병을 예방할 수 있지만,
+          동시에 “어디까지 허용해야 하는가?”라는 윤리적 논쟁도 있습니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “유전자 편집 기술의 과학적 가능성과 함께, 인간의 존엄성과 사회적 영향에 대한 긴 논의가 필요하다고 느낀다.”</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q15" value="1" required />1</label>
+          <label><input type="radio" name="q15" value="2" />2</label>
+          <label><input type="radio" name="q15" value="3" />3</label>
+          <label><input type="radio" name="q15" value="4" />4</label>
+          <label><input type="radio" name="q15" value="5" />5</label>
+        </div>
+      </div>
+
+      <!-- Nature of Science (N) : Q16~20 -->
+      <div class="item">
+        <div class="scenario">
+          16. 과거에는 ‘플루토(명왕성)’가 태양계의 아홉 번째 행성으로 배웠지만,
+          이후에 행성의 정의가 바뀌면서 왜소행성으로 분류되었습니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “새로운 기준과 증거에 따라 과학 분류가 바뀌는 것은 자연스러운 일이라고 받아들일 수 있다”고 느낀다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q16" value="1" required />1</label>
+          <label><input type="radio" name="q16" value="2" />2</label>
+          <label><input type="radio" name="q16" value="3" />3</label>
+          <label><input type="radio" name="q16" value="4" />4</label>
+          <label><input type="radio" name="q16" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          17. 어떤 건강 정보는 예전에는 “좋다”고 알려졌지만,
+          최근 연구에서는 “오히려 해로울 수 있다”고 보고되기도 합니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “과학 지식은 한 번 정해지면 끝나는 것이 아니라, 계속 검증되고 수정될 수 있다고 생각한다.”</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q17" value="1" required />1</label>
+          <label><input type="radio" name="q17" value="2" />2</label>
+          <label><input type="radio" name="q17" value="3" />3</label>
+          <label><input type="radio" name="q17" value="4" />4</label>
+          <label><input type="radio" name="q17" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          18. 새로운 감염병이 등장했을 때, 처음에는 마스크 착용 지침이 자주 바뀌었습니다.
+          어떤 사람들은 “전문가들도 말이 자꾸 바뀐다”며 불신을 표현합니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “새로운 증거가 쌓일수록 방역 지침이 바뀌는 것은 과학이 발전하는 과정이라고 이해할 수 있다”고 생각한다.</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q18" value="1" required />1</label>
+          <label><input type="radio" name="q18" value="2" />2</label>
+          <label><input type="radio" name="q18" value="3" />3</label>
+          <label><input type="radio" name="q18" value="4" />4</label>
+          <label><input type="radio" name="q18" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          19. 과학자들끼리 어떤 이론을 두고 서로 강하게 반박하고, 논쟁하는 모습을 보았습니다.
+          어떤 사람은 “싸우지 말고 결론만 알려주지”라고 말합니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “논쟁과 반박, 재검증 과정이 과학 지식을 더 튼튼하게 만드는 데 필요하다고 생각한다.”</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q19" value="1" required />1</label>
+          <label><input type="radio" name="q19" value="2" />2</label>
+          <label><input type="radio" name="q19" value="3" />3</label>
+          <label><input type="radio" name="q19" value="4" />4</label>
+          <label><input type="radio" name="q19" value="5" />5</label>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="scenario">
+          20. 옛날에는 질병의 원인을 ‘악한 기운’이나 ‘신의 벌’로 설명했지만,
+          지금은 세균과 바이러스 같은 미생물에 의해 생긴다고 배웁니다.
+        </div>
+        <div class="question-text">
+          이 상황에서, <strong>나는 “역사 속에서 과학 이론이 크게 바뀌어 온 것처럼, 앞으로도 더 나은 설명이 나오면 이론이 바뀔 수 있다고 본다.”</strong>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="q20" value="1" required />1</label>
+          <label><input type="radio" name="q20" value="2" />2</label>
+          <label><input type="radio" name="q20" value="3" />3</label>
+          <label><input type="radio" name="q20" value="4" />4</label>
+          <label><input type="radio" name="q20" value="5" />5</label>
+        </div>
+      </div>
+
+      <button type="submit">결과 보기</button>
+      <button type="reset">초기화</button>
+    </form>
+  </section>
+
+  <div id="result" style="display:none;"></div>
+
+  <script>
+    document.getElementById("scienceForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const getVal = (name) => Number(form.elements[name].value);
+
+      // 각 차원별 문항 번호
+      const E_items = [1, 2, 3, 4, 5];
+      const I_items = [6, 7, 8, 9, 10];
+      const S_items = [11, 12, 13, 14, 15];
+      const N_items = [16, 17, 18, 19, 20];
+
+      function avg(items) {
+        let sum = 0;
+        items.forEach(i => { sum += getVal("q" + i); });
+        return sum / items.length;
+      }
+
+      const E = avg(E_items);
+      const I = avg(I_items);
+      const S = avg(S_items);
+      const N = avg(N_items);
+
+      // 기준값(3.0)을 넘으면 높은 쪽 코드, 아니면 낮은 쪽 코드
+      const E_code = E >= 3 ? "E" : "A"; // Evidence vs Affect
+      const I_code = I >= 3 ? "I" : "P"; // Inquirer vs Passive
+      const S_code = S >= 3 ? "S" : "L"; // Social-minded vs Local-focused
+      const N_code = N >= 3 ? "N" : "F"; // Nature-of-science vs Fixed-thinking
+
+      const typeCode = `${E_code}${I_code}${S_code}${N_code}`;
+
+      // 해석 문구
+      const E_text = E_code === "E"
+        ? "근거 중심(Evidence-driven)에 더 가깝습니다. 주장이나 정보를 볼 때 증거와 데이터를 중요하게 여기는 편입니다."
+        : "감정·직관 중심(Affect-driven)에 더 가깝습니다. 느낌, 경험, 사람 이야기 같은 요소에 더 쉽게 반응할 수 있습니다.";
+
+      const I_text = I_code === "I"
+        ? "탐구형(Inquirer)에 가깝습니다. 모르는 것이 생기면 직접 찾아보거나 실험해 보려는 경향이 있습니다."
+        : "수동형(Passive)에 가깝습니다. 정리된 내용을 듣는 것, 결과만 빠르게 아는 것에 더 익숙할 수 있습니다.";
+
+      const S_text = S_code === "S"
+        ? "사회책임형(Social-minded)에 가깝습니다. 과학기술이 사회와 환경에 미치는 영향에 관심이 많을 수 있습니다."
+        : "개인 중심형(Local-focused)에 가깝습니다. 나와 가까운 일상, 주변 사람들과 직접 관련된 것에 더 관심이 갈 수 있습니다.";
+
+      const N_text = N_code === "N"
+        ? "과학본성형(Nature-of-science)에 가깝습니다. 과학 지식을 변화하고 수정되는 과정으로 이해하는 편입니다."
+        : "고정 사고형(Fixed-thinking)에 가깝습니다. 과학 지식을 비교적 안정되고 고정된 사실로 느끼는 경향이 있을 수 있습니다.";
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = `
+        <div class="code">당신의 과학가치 유형 코드: ${typeCode}</div>
+        <div class="dim-scores">
+          Evidence (E–A) 평균 점수: ${E.toFixed(2)}<br/>
+          Inquiry (I–P) 평균 점수: ${I.toFixed(2)}<br/>
+          Social Responsibility (S–L) 평균 점수: ${S.toFixed(2)}<br/>
+          Nature of Science (N–F) 평균 점수: ${N.toFixed(2)}
+        </div>
+        <div class="dim-interpret">
+          <p><span class="highlight">각 축에 대한 당신의 위치</span></p>
+          <ul>
+            <li><strong>Evidence (E–A)</strong> <span class="tag">${E_code}</span> – ${E_text}</li>
+            <li><strong>Inquiry (I–P)</strong> <span class="tag">${I_code}</span> – ${I_text}</li>
+            <li><strong>Social Responsibility (S–L)</strong> <span class="tag">${S_code}</span> – ${S_text}</li>
+            <li><strong>Nature of Science (N–F)</strong> <span class="tag">${N_code}</span> – ${N_text}</li>
+          </ul>
+        </div>
+        <p style="margin-top:12px;font-size:0.9rem;">
+          ※ 이 검사는 연구·교육 목적의 자기보고식 도구이며, 어떤 유형이 더 우월하거나 열등하다는 의미는 아닙니다.
+          상황에 따라 서로 다른 성향이 강점이 될 수 있습니다.<br/>
+          더 자세한 설명은 위의 “이 검사는 무엇을 보는 건가요?” 섹션을 참고해 주세요.
+        </p>
+      `;
+      // 결과까지 스크롤
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
+
